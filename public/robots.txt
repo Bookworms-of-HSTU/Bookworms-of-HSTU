@@ -5,4 +5,4 @@ Allow: /
 Disallow: /admin
 
 # Point to the dynamically generated sitemap
-Sitemap: https://bookworms-of-hstu-1.vercel.app/sitemap.xml
+Sitemap: https://bookworms-of-hstu.vercel.app/sitemap.xml
