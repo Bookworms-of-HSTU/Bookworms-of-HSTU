@@ -9,18 +9,18 @@
   width: 100%;
 }
 
-/* Styling for the Hits container (the dropup with results) */
+/* Styling for the Hits container (the dropdown with results) */
 .hitsContainer {
   position: absolute; /* Take the results out of the normal flow */
-  bottom: 100%; /* Position it right ABOVE the search bar */
+  top: 100%; /* Position it right BELOW the search bar by default */
   left: 0;
   right: 0;
   background-color: white;
   border-radius: 4px;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15); /* Inverted shadow for drop-up */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Standard shadow for dropdown */
   overflow: hidden;
   z-index: 100; /* Ensure it appears above other content */
-  margin-bottom: 8px; /* A little space between search bar and results */
+  margin-top: 8px; /* A little space between search bar and results */
 }
 
 /* A single result item */
@@ -71,4 +71,15 @@
 
 .searchBox .ais-SearchBox-submit, .searchBox .ais-SearchBox-reset {
   display: none; /* Hiding the default search and reset buttons */
+}
+
+/* On mobile devices, where the search is in the bottom bar, make the results "drop up" */
+@media (max-width: 1024px) {
+  .hitsContainer {
+    bottom: 100%;
+    top: auto;
+    margin-bottom: 8px;
+    margin-top: 0;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15); /* Inverted shadow for drop-up */
+  }
 }
