@@ -3,33 +3,45 @@ import { adminDb } from './lib/firebase/server';
 const URL = 'https://bookworms-of-hstu.vercel.app';
 
 export default async function sitemap() {
-  // 1. Get static routes
-    // I've updated this list to include all valid pages and removed non-existent ones.
-  const routes = ['', '/about', '/contact', '/gallery', '/library', '/magazine', '/notices', '/blog'].map((route) => ({
-    url: `${URL}${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
+  const staticRoutes = [
+    { path: '', changefreq: 'daily', priority: 1.0 },
+    { path: '/about', changefreq: 'monthly', priority: 0.8 },
+    { path: '/contact', changefreq: 'monthly', priority: 0.5 },
+    { path: '/gallery', changefreq: 'weekly', priority: 0.7 },
+    { path: '/library', changefreq: 'weekly', priority: 0.7 },
+    { path: '/magazine', changefreq: 'weekly', priority: 0.7 },
+    { path: '/notices', changefreq: 'daily', priority: 0.9 },
+    { path: '/blog', changefreq: 'daily', priority: 0.9 },
+  ];
+
+  const routes = staticRoutes.map(route => ({
+    url: `${URL}${route.path}`,
+    lastModified: new Date().toISOString(),
+    changefreq: route.changefreq,
+    priority: route.priority,
   }));
 
-  // 2. Get dynamic routes from the 'blogs' collection
+  // Get dynamic routes from the 'blogs' collection
   try {
     const blogsSnapshot = await adminDb.collection('blogs').get();
     const blogs = blogsSnapshot.docs.map(doc => {
       const data = doc.data();
-      // Safer date handling
-      const lastModifiedDate = data.createdAt?.toDate ? data.createdAt.toDate() : doc.updateTime.toDate();
+      // Use Firestore's update time or a created timestamp for lastModified
+      const lastModifiedDate = doc.updateTime?.toDate() || data.createdAt?.toDate();
       return {
         url: `${URL}/blog/${doc.id}`,
-        lastModified: lastModifiedDate.toISOString().split('T')[0],
+        lastModified: lastModifiedDate ? lastModifiedDate.toISOString() : new Date().toISOString(),
+        changefreq: 'weekly',
+        priority: 0.6,
       };
     });
     
-    // 3. Combine and return all routes
+    // Combine and return all routes
     return [...routes, ...blogs];
 
   } catch (error) {
     console.error("Error fetching blog posts for sitemap:", error);
     // If we can't fetch dynamic routes, return just the static ones.
-    // This prevents the entire build from failing if Firestore is unreachable.
     return routes;
   }
 }
