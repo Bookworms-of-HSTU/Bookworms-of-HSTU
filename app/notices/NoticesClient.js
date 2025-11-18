@@ -8,7 +8,13 @@ const formatDate = (dateString) => {
   if (!dateString) return 'N/A';
   const d = new Date(dateString);
   if (isNaN(d.getTime())) return 'N/A';
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  // Always format in UTC to ensure consistency between server and client
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC'
+  });
 };
 
 export default function NoticesClient({ initialNotices, initialLastVisible }) {

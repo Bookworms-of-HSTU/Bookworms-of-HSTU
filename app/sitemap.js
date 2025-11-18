@@ -1,10 +1,6 @@
 import { adminDb } from './lib/firebase/server';
 
-// Use the VERCEL_URL environment variable provided by Vercel to build the canonical URL.
-// Fallback to a localhost default for local development.
-const URL = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : 'http://localhost:3000';
+const URL = 'https://bookworms-of-hstu.vercel.app';
 
 export default async function sitemap() {
   // 1. Get static routes
